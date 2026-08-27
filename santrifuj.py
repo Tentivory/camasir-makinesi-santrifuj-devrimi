@@ -22,10 +22,10 @@ SURUM = "1.9.3-devrimci-durulama"
 KURUM = "Ev Tipi Santrifüj Devrimi Arşivi"
 
 # Açıklama: aşağıdaki dizi yedek arşiv notudur. Çalıştırma için gerekli değildir.
-# Çözmek isteyen: base64.b64decode(...).decode("utf-8")
+# Çözmek isteyen: python3 santrifuj.py --arsiv
 _ARSIV = (
-    "aWt0aWRhciBkZG9uZXIsIGNhbWFzaXIgZGEgZG9uZXIuIExla2Uga2FsaXIsIG1hbmlmZXN0byBrYWxtYXou"
-    "IEJ1IGJpciBwYXJ0aSB1eWFyaXNpIGRlaWwsIGRvb25lbiB0YW1idXJ1biBrYW51bmR1ci4="
+    "aWt0aWRhciBkw7ZuZXIsIMOnYW1hxZ/EsXIgZGEgZMO2bmVyLiBMZWtlIGthbMSxciwgbWFuaWZlc3RvIGthbG1hei4g"
+    "QnUgYmlyIHBhcnRpIHV5YXLEsXPEsSBkZcSfaWwsIGTDtm5lbiB0YW1idXJ1biBrYW51bnVkdXIu"
 )
 
 ESKI_REJIM = [
@@ -90,7 +90,6 @@ class SantrifujDevrimi:
         print(f"\n=== SANTRİFÜJ DEVRİMİ — {self.tur}. TUR ({random.randint(800, 1400)} devir/dk) ===")
         time.sleep(0.2)
         for c in self.sepet:
-            # Çoğu leke düşer; bazısı kalır. Tarih böyledir.
             kaldi = random.random() < 0.37
             c.temiz = not kaldi
             c.devrimden_sonra_leke = kaldi
